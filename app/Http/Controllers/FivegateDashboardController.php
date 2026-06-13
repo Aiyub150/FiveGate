@@ -17,6 +17,41 @@ class FivegateDashboardController extends Controller
     {
         Carbon::setLocale('id');
 
+        return view('fivegate.dashboard', $this->dashboardData($request));
+    }
+
+    public function liveData(Request $request)
+    {
+        Carbon::setLocale('id');
+
+        $data = $this->dashboardData($request);
+        $version = $this->dashboardVersion($data);
+
+        if ($request->query('version') === $version) {
+            return response()->json([
+                'changed' => false,
+                'version' => $version,
+            ]);
+        }
+
+        return response()->json([
+            'changed' => true,
+            'version' => $version,
+            'isAdmin' => $data['isAdmin'],
+            'currentUser' => $data['currentUser'],
+            'stats' => $data['stats'],
+            'dailyTrend' => $data['dailyTrend']->values(),
+            'penggunaRows' => $data['penggunaRows']->values(),
+            'historyRows' => $data['historyRows']->values(),
+            'riwayatRows' => $data['riwayatRows']->values(),
+            'unknownRows' => $data['unknownRows']->values(),
+            'pendingCaptureRows' => $data['pendingCaptureRows']->values(),
+            'recentRows' => ($data['isAdmin'] ? $data['historyRows'] : $data['riwayatRows'])->take(6)->values(),
+        ]);
+    }
+
+    private function dashboardData(Request $request): array
+    {
         $currentUser = $this->currentUser($request);
         $isAdmin = $currentUser['role'] === 'admin';
         $allPengguna = Pengguna::orderBy('nama')->get();
@@ -59,7 +94,7 @@ class FivegateDashboardController extends Controller
             ];
         });
 
-        return view('fivegate.dashboard', [
+        return [
             'currentUser' => $currentUser,
             'isAdmin' => $isAdmin,
             'allPengguna' => $allPengguna,
@@ -85,7 +120,32 @@ class FivegateDashboardController extends Controller
                 'lambatGlobal' => $dashboardRows->where('absensi_status', 'Lambat')->count(),
                 'aksesTerakhir' => $dashboardRows->first()['timestamp_label'] ?? '-',
             ],
-        ]);
+        ];
+    }
+
+    private function dashboardVersion(array $data): string
+    {
+        return md5(json_encode([
+            'isAdmin' => $data['isAdmin'],
+            'user' => data_get($data, 'currentUser.uid'),
+            'stats' => $data['stats'],
+            'trend' => $data['dailyTrend']->values(),
+            'pengguna' => $data['penggunaRows']
+                ->map(fn (array $row) => [$row['id'], $row['uid'], $row['nama'], $row['role'], (bool) $row['hasil_capture']])
+                ->values(),
+            'history' => $data['historyRows']
+                ->map(fn (array $row) => [$row['id'], $row['uid'], $row['nama'], $row['absensi_status'], $row['timestamp_label'], (bool) $row['hasil_capture']])
+                ->values(),
+            'riwayat' => $data['riwayatRows']
+                ->map(fn (array $row) => [$row['id'], $row['uid'], $row['absensi_status'], $row['timestamp_label'], (bool) $row['hasil_capture']])
+                ->values(),
+            'unknown' => $data['unknownRows']
+                ->map(fn (array $row) => [$row['id'], $row['uid'], $row['status_normalized'], $row['nama_terdaftar'], $row['role_terdaftar'], (bool) $row['hasil_capture']])
+                ->values(),
+            'pending' => $data['pendingCaptureRows']
+                ->map(fn (array $row) => [$row['id'], $row['uid'], $row['registered'], $row['timestamp_label']])
+                ->values(),
+        ]));
     }
 
     public function storePengguna(Request $request)

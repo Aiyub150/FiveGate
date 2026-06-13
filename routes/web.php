@@ -11,6 +11,7 @@ Route::post('/logout', [FivegateAuthController::class, 'logout'])->name('fivegat
 
 Route::middleware('fivegate.auth')->group(function () {
     Route::get('/dashboard', [FivegateDashboardController::class, 'index'])->name('fivegate.dashboard');
+    Route::get('/dashboard/live-data', [FivegateDashboardController::class, 'liveData'])->name('fivegate.dashboard.live');
     Route::get('/capture/pending', [CaptureRequestController::class, 'pending'])->name('fivegate.capture.pending');
     Route::post('/capture/{id}/complete', [CaptureRequestController::class, 'complete'])->name('fivegate.capture.complete');
     Route::post('/pengguna', [FivegateDashboardController::class, 'storePengguna'])->name('fivegate.pengguna.store');

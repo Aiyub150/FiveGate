@@ -512,6 +512,12 @@
           'completeBaseUrl' => url('/capture'),
       ]
       : null;
+  $liveConfig = [
+      'url' => route('fivegate.dashboard.live'),
+      'penggunaDeleteBaseUrl' => url('/pengguna'),
+      'unknownBaseUrl' => url('/pengguna-tidak-dikenal'),
+      'historyDeleteBaseUrl' => url('/history-akses'),
+  ];
 @endphp
 <body>
 <div class="wrap">
@@ -587,44 +593,44 @@
           @if ($isAdmin)
             <div class="stat-card blue">
               <div class="stat-label"><i class="ti ti-users"></i> Total Pengguna</div>
-              <div class="stat-val">{{ $stats['totalPengguna'] }}</div>
-              <div class="stat-sub">{{ $stats['totalAdmin'] }} admin, {{ $stats['totalKaryawan'] }} karyawan</div>
+              <div class="stat-val" data-live-stat="totalPengguna">{{ $stats['totalPengguna'] }}</div>
+              <div class="stat-sub" data-live-text="adminUserSub">{{ $stats['totalAdmin'] }} admin, {{ $stats['totalKaryawan'] }} karyawan</div>
             </div>
             <div class="stat-card green">
               <div class="stat-label"><i class="ti ti-door-enter"></i> Total Akses</div>
-              <div class="stat-val">{{ $stats['totalAksesSemua'] }}</div>
-              <div class="stat-sub">{{ $stats['aksesHariIni'] }} akses hari ini</div>
+              <div class="stat-val" data-live-stat="totalAksesSemua">{{ $stats['totalAksesSemua'] }}</div>
+              <div class="stat-sub" data-live-text="aksesHariIniSub">{{ $stats['aksesHariIni'] }} akses hari ini</div>
             </div>
             <div class="stat-card amber">
               <div class="stat-label"><i class="ti ti-user-question"></i> UID Tidak Dikenal</div>
-              <div class="stat-val">{{ $stats['totalTidakDikenal'] }}</div>
+              <div class="stat-val" data-live-stat="totalTidakDikenal">{{ $stats['totalTidakDikenal'] }}</div>
               <div class="stat-sub">Data dari collection pengguna_tidak_dikenal</div>
             </div>
             <div class="stat-card coral">
               <div class="stat-label"><i class="ti ti-camera"></i> Pending Capture</div>
-              <div class="stat-val" id="pending-count">{{ $stats['pendingCapture'] }}</div>
+              <div class="stat-val" id="pending-count" data-live-stat="pendingCapture">{{ $stats['pendingCapture'] }}</div>
               <div class="stat-sub">Menunggu browser admin aktif</div>
             </div>
           @else
             <div class="stat-card blue">
               <div class="stat-label"><i class="ti ti-history"></i> Riwayat Saya</div>
-              <div class="stat-val">{{ $stats['riwayatSaya'] }}</div>
+              <div class="stat-val" data-live-stat="riwayatSaya">{{ $stats['riwayatSaya'] }}</div>
               <div class="stat-sub">Berdasarkan UID session</div>
             </div>
             <div class="stat-card green">
               <div class="stat-label"><i class="ti ti-calendar-check"></i> Hadir Hari Ini</div>
-              <div class="stat-val">{{ $stats['hadirSayaHariIni'] }}</div>
+              <div class="stat-val" data-live-stat="hadirSayaHariIni">{{ $stats['hadirSayaHariIni'] }}</div>
               <div class="stat-sub">Sebelum atau tepat 07:00 WIB</div>
             </div>
             <div class="stat-card amber">
               <div class="stat-label"><i class="ti ti-clock-exclamation"></i> Lambat Hari Ini</div>
-              <div class="stat-val">{{ $stats['lambatSayaHariIni'] }}</div>
+              <div class="stat-val" data-live-stat="lambatSayaHariIni">{{ $stats['lambatSayaHariIni'] }}</div>
               <div class="stat-sub">Lewat dari 07:00 WIB</div>
             </div>
             <div class="stat-card coral">
               <div class="stat-label"><i class="ti ti-door-enter"></i> Akses Saya</div>
-              <div class="stat-val">{{ $stats['totalAkses'] }}</div>
-              <div class="stat-sub">Terakhir: {{ $stats['aksesTerakhir'] }}</div>
+              <div class="stat-val" data-live-stat="totalAkses">{{ $stats['totalAkses'] }}</div>
+              <div class="stat-sub" data-live-text="aksesTerakhirSub">Terakhir: {{ $stats['aksesTerakhir'] }}</div>
             </div>
           @endif
 
@@ -644,7 +650,7 @@
             </div>
             <div class="profile-meta">
               <div class="meta-row"><span>Role</span><strong>{{ $displayRole }}</strong></div>
-              <div class="meta-row"><span>History saya</span><strong>{{ $stats['riwayatSaya'] }}</strong></div>
+              <div class="meta-row"><span>History saya</span><strong data-live-stat="riwayatSaya">{{ $stats['riwayatSaya'] }}</strong></div>
             </div>
           </div>
         </div>
@@ -712,18 +718,18 @@
                 <div class="donut-container">
                   <canvas id="donutChart" role="img" aria-label="Donut chart distribusi absensi"></canvas>
                   <div class="donut-center">
-                    <div class="donut-num">{{ $stats['hadirGlobal'] + $stats['lambatGlobal'] }}</div>
+                    <div class="donut-num" data-live-stat="absensiTotal">{{ $stats['hadirGlobal'] + $stats['lambatGlobal'] }}</div>
                     <div class="donut-lbl">Total</div>
                   </div>
                 </div>
                 <div class="donut-stats">
                   <div class="donut-row">
                     <span class="donut-row-left"><span class="legend-dot" style="background:#378ADD"></span> Hadir</span>
-                    <span class="donut-row-right">{{ $stats['hadirGlobal'] }}</span>
+                    <span class="donut-row-right" data-live-stat="hadirGlobal">{{ $stats['hadirGlobal'] }}</span>
                   </div>
                   <div class="donut-row">
                     <span class="donut-row-left"><span class="legend-dot" style="background:#EF9F27"></span> Lambat</span>
-                    <span class="donut-row-right">{{ $stats['lambatGlobal'] }}</span>
+                    <span class="donut-row-right" data-live-stat="lambatGlobal">{{ $stats['lambatGlobal'] }}</span>
                   </div>
                 </div>
                 <div class="donut-total-note">{{ $isAdmin ? 'Dihitung dari seluruh history_akses' : 'Dihitung dari history akses Anda' }}</div>
@@ -733,7 +739,7 @@
 
           <div class="card">
             <div class="card-title">Akses Terbaru</div>
-            <div class="recent-list">
+            <div class="recent-list" id="recentList">
               @forelse ($recentRows->take(6) as $row)
                 <div class="recent-item">
                   <div class="recent-icon"><i class="ti ti-id-badge-2"></i></div>
@@ -802,7 +808,7 @@
                   <th style="width:110px">Aksi</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="penggunaBody">
                 @forelse ($penggunaRows as $row)
                   <tr data-row="pengguna" data-search="{{ $row['search_text'] }}" data-status="{{ $row['role'] }}">
                     <td style="color:var(--text-tertiary)">{{ $loop->iteration }}</td>
@@ -865,7 +871,7 @@
                   <th style="width:80px">Aksi</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="unknownBody">
                 @forelse ($unknownRows as $row)
                   <tr data-row="unknown" data-search="{{ $row['search_text'] }}" data-status="{{ $row['status_normalized'] }}">
                     <td style="color:var(--text-tertiary)">{{ $loop->iteration }}</td>
@@ -949,7 +955,7 @@
                   <th style="width:80px">Aksi</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="historyBody">
                 @forelse ($historyRows as $row)
                   <tr data-row="history" data-search="{{ $row['search_text'] }}" data-status="{{ strtolower($row['absensi_status']) }}">
                     <td style="color:var(--text-tertiary)">{{ $loop->iteration }}</td>
@@ -1019,7 +1025,7 @@
                 <th style="width:110px">Status</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="riwayatBody">
               @forelse ($riwayatRows as $row)
                 <tr data-row="riwayat" data-search="{{ $row['search_text'] }}" data-status="{{ strtolower($row['absensi_status']) }}">
                   <td style="color:var(--text-tertiary)">{{ $loop->iteration }}</td>
@@ -1062,6 +1068,11 @@
   const donutAbsensi = [{{ $stats['hadirGlobal'] }}, {{ $stats['lambatGlobal'] }}];
   const pageTitles = @json($pageTitles);
   const captureConfig = @json($captureConfig);
+  const liveConfig = @json($liveConfig);
+  let dashboardVersion = null;
+  let dashboardLiveBusy = false;
+  let trendChartInstance = null;
+  let donutChartInstance = null;
 
   document.getElementById('cur-date').textContent =
     new Date().toLocaleDateString('id-ID', {
@@ -1099,7 +1110,7 @@
   }
 
   if (window.Chart) {
-    new Chart(document.getElementById('trendChart'), {
+    trendChartInstance = new Chart(document.getElementById('trendChart'), {
       type: 'bar',
       data: {
         labels: trendLabels,
@@ -1141,7 +1152,7 @@
       }
     });
 
-    new Chart(document.getElementById('donutChart'), {
+    donutChartInstance = new Chart(document.getElementById('donutChart'), {
       type: 'doughnut',
       data: {
         labels: ['Hadir', 'Lambat'],
@@ -1266,6 +1277,273 @@
     XLSX.utils.book_append_sheet(workbook, sheet, title);
     XLSX.utils.book_append_sheet(workbook, info, 'Info');
     XLSX.writeFile(workbook, fileName);
+  }
+
+  async function pollDashboardData(force = false) {
+    if (dashboardLiveBusy) return;
+
+    dashboardLiveBusy = true;
+
+    try {
+      const url = new URL(liveConfig.url, window.location.origin);
+      if (!force && dashboardVersion) {
+        url.searchParams.set('version', dashboardVersion);
+      }
+
+      const response = await fetch(url.toString(), {
+        headers: {
+          'Accept': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      });
+
+      if (!response.ok) return;
+
+      const payload = await response.json();
+      dashboardVersion = payload.version || dashboardVersion;
+
+      if (!payload.changed) return;
+
+      applyLiveData(payload);
+    } catch (error) {
+      // Refresh berjalan di belakang layar; kegagalan singkat cukup diabaikan.
+    } finally {
+      dashboardLiveBusy = false;
+    }
+  }
+
+  function applyLiveData(payload) {
+    updateLiveStats(payload.stats || {});
+    updateCharts(payload.dailyTrend || [], payload.stats || {});
+    renderRecentList(payload.recentRows || []);
+    renderPendingList(payload.pendingCaptureRows || []);
+
+    if (isAdmin) {
+      renderPenggunaRows(payload.penggunaRows || []);
+      renderUnknownRows(payload.unknownRows || []);
+      renderHistoryRows(payload.historyRows || []);
+    }
+
+    renderRiwayatRows(payload.riwayatRows || []);
+  }
+
+  function updateLiveStats(stats) {
+    const values = {
+      ...stats,
+      absensiTotal: Number(stats.hadirGlobal || 0) + Number(stats.lambatGlobal || 0)
+    };
+
+    Object.entries(values).forEach(([key, value]) => {
+      document.querySelectorAll('[data-live-stat="' + key + '"]').forEach(element => {
+        element.textContent = value ?? 0;
+      });
+    });
+
+    setLiveText('adminUserSub', `${stats.totalAdmin || 0} admin, ${stats.totalKaryawan || 0} karyawan`);
+    setLiveText('aksesHariIniSub', `${stats.aksesHariIni || 0} akses hari ini`);
+    setLiveText('aksesTerakhirSub', `Terakhir: ${stats.aksesTerakhir || '-'}`);
+  }
+
+  function setLiveText(key, value) {
+    document.querySelectorAll('[data-live-text="' + key + '"]').forEach(element => {
+      element.textContent = value;
+    });
+  }
+
+  function updateCharts(rows, stats) {
+    if (trendChartInstance) {
+      trendChartInstance.data.labels = rows.map(row => row.label);
+      trendChartInstance.data.datasets[0].data = rows.map(row => row.hadir);
+      trendChartInstance.data.datasets[1].data = rows.map(row => row.lambat);
+      trendChartInstance.update('none');
+    }
+
+    if (donutChartInstance) {
+      donutChartInstance.data.datasets[0].data = [
+        Number(stats.hadirGlobal || 0),
+        Number(stats.lambatGlobal || 0)
+      ];
+      donutChartInstance.update('none');
+    }
+  }
+
+  function renderRecentList(rows) {
+    const list = document.getElementById('recentList');
+    if (!list) return;
+
+    if (rows.length === 0) {
+      list.innerHTML = '<div class="empty-state">Belum ada data akses.</div>';
+      return;
+    }
+
+    list.innerHTML = rows.map(row => `
+      <div class="recent-item">
+        <div class="recent-icon"><i class="ti ti-id-badge-2"></i></div>
+        <div>
+          <div class="recent-name">${escapeHtml(row.nama || '-')}</div>
+          <div class="recent-time">${escapeHtml(row.timestamp_label || '-')}</div>
+        </div>
+        <span class="badge ${escapeHtml(row.absensi_badge || 'warning')}">${escapeHtml(row.absensi_status || '-')}</span>
+      </div>
+    `).join('');
+  }
+
+  function renderPenggunaRows(rows) {
+    const body = document.getElementById('penggunaBody');
+    if (!body || isEditingInside('pg-pengguna')) return;
+
+    if (rows.length === 0) {
+      body.innerHTML = '<tr><td colspan="6"><div class="empty-state">Belum ada pengguna.</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((row, index) => `
+      <tr data-row="pengguna" data-search="${escapeHtml(row.search_text || '')}" data-status="${escapeHtml(row.role || '')}">
+        <td style="color:var(--text-tertiary)">${index + 1}</td>
+        <td>${avatarHtml(row, 'table-avatar')}</td>
+        <td style="font-family:monospace;font-size:11px">${escapeHtml(row.uid || '-')}</td>
+        <td class="wide">${escapeHtml(row.nama || '-')}</td>
+        <td><span class="badge ${escapeHtml(row.role_badge || 'success')}">${escapeHtml(row.role_label || 'Karyawan')}</span></td>
+        <td>
+          <form class="action-form" method="POST" action="${liveConfig.penggunaDeleteBaseUrl}/${encodeURIComponent(row.uid)}" onsubmit="return confirm('Hapus pengguna ini?')">
+            <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}">
+            <input type="hidden" name="_method" value="DELETE">
+            <button class="btn danger" type="submit"><i class="ti ti-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+    `).join('');
+
+    filterRows('pengguna');
+  }
+
+  function renderUnknownRows(rows) {
+    const body = document.getElementById('unknownBody');
+    if (!body || isEditingInside('pg-unknown')) return;
+
+    if (rows.length === 0) {
+      body.innerHTML = '<tr><td colspan="7"><div class="empty-state">Belum ada pengguna tidak dikenal.</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((row, index) => {
+      const registrationCell = row.status_normalized === 'terdaftar'
+        ? `<span class="section-note" style="margin:0">${escapeHtml(row.nama_terdaftar || '-')} - ${escapeHtml(capitalize(row.role_terdaftar || '-'))}</span>`
+        : `
+          <form class="inline-form" method="POST" action="${liveConfig.unknownBaseUrl}/${encodeURIComponent(row.id)}/daftarkan">
+            <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}">
+            <input name="nama" type="text" placeholder="Nama pengguna" required>
+            <select name="role" required>
+              <option value="karyawan">Karyawan</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button class="btn" type="submit"><i class="ti ti-user-plus"></i> Simpan</button>
+          </form>`;
+
+      return `
+        <tr data-row="unknown" data-search="${escapeHtml(row.search_text || '')}" data-status="${escapeHtml(row.status_normalized || '')}">
+          <td style="color:var(--text-tertiary)">${index + 1}</td>
+          <td>${captureThumbHtml(row, `Capture ${row.uid || '-'}`)}</td>
+          <td style="font-family:monospace;font-size:11px">${escapeHtml(row.uid || '-')}</td>
+          <td class="wide">${escapeHtml(row.timestamp_label || '-')}</td>
+          <td><span class="badge ${escapeHtml(row.status_badge || 'warning')}">${escapeHtml(row.status || '-')}</span></td>
+          <td>${registrationCell}</td>
+          <td>
+            <form class="action-form" method="POST" action="${liveConfig.unknownBaseUrl}/${encodeURIComponent(row.id)}" onsubmit="return confirm('Hapus data ini?')">
+              <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}">
+              <input type="hidden" name="_method" value="DELETE">
+              <button class="btn danger" type="submit"><i class="ti ti-trash"></i></button>
+            </form>
+          </td>
+        </tr>`;
+    }).join('');
+
+    filterRows('unknown');
+  }
+
+  function renderHistoryRows(rows) {
+    const body = document.getElementById('historyBody');
+    if (!body || isEditingInside('pg-history')) return;
+
+    if (rows.length === 0) {
+      body.innerHTML = '<tr><td colspan="7"><div class="empty-state">Belum ada history akses.</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((row, index) => `
+      <tr data-row="history" data-search="${escapeHtml(row.search_text || '')}" data-status="${escapeHtml((row.absensi_status || '').toLowerCase())}">
+        <td style="color:var(--text-tertiary)">${index + 1}</td>
+        <td>${captureThumbHtml(row, `Capture ${row.nama || '-'}`)}</td>
+        <td style="font-family:monospace;font-size:11px">${escapeHtml(row.uid || '-')}</td>
+        <td class="wide">${escapeHtml(row.nama || '-')}</td>
+        <td class="wide">${escapeHtml(row.timestamp_label || '-')}</td>
+        <td><span class="badge ${escapeHtml(row.absensi_badge || 'warning')}">${escapeHtml(row.absensi_status || '-')}</span></td>
+        <td>
+          <form class="action-form" method="POST" action="${liveConfig.historyDeleteBaseUrl}/${encodeURIComponent(row.id)}" onsubmit="return confirm('Hapus history akses ini?')">
+            <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}">
+            <input type="hidden" name="_method" value="DELETE">
+            <button class="btn danger" type="submit"><i class="ti ti-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+    `).join('');
+
+    filterRows('history');
+  }
+
+  function renderRiwayatRows(rows) {
+    const body = document.getElementById('riwayatBody');
+    if (!body) return;
+
+    if (rows.length === 0) {
+      body.innerHTML = '<tr><td colspan="6"><div class="empty-state">Belum ada riwayat akses untuk pengguna ini.</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map((row, index) => `
+      <tr data-row="riwayat" data-search="${escapeHtml(row.search_text || '')}" data-status="${escapeHtml((row.absensi_status || '').toLowerCase())}">
+        <td style="color:var(--text-tertiary)">${index + 1}</td>
+        <td>${captureThumbHtml(row, `Capture ${row.nama || '-'}`)}</td>
+        <td>${escapeHtml(row.hari_label || '-')}</td>
+        <td>${escapeHtml(row.tanggal_label || '-')}</td>
+        <td style="font-family:monospace;font-size:11px">${escapeHtml(row.waktu_label || '-')}</td>
+        <td><span class="badge ${escapeHtml(row.absensi_badge || 'warning')}">${escapeHtml(row.absensi_status || '-')}</span></td>
+      </tr>
+    `).join('');
+
+    filterRows('riwayat');
+  }
+
+  function avatarHtml(row, className) {
+    if (row.hasil_capture) {
+      return `<div class="${className}"><img src="${escapeHtml(row.hasil_capture)}" alt="${escapeHtml(row.nama || 'Pengguna')}"></div>`;
+    }
+
+    return `<div class="${className}">${escapeHtml(initialsFromName(row.nama || 'FG'))}</div>`;
+  }
+
+  function captureThumbHtml(row, alt) {
+    if (!row.hasil_capture) {
+      return '<div class="capture-thumb">-</div>';
+    }
+
+    return `<div class="capture-thumb"><img src="${escapeHtml(row.hasil_capture)}" alt="${escapeHtml(alt)}"></div>`;
+  }
+
+  function initialsFromName(name) {
+    return String(name)
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part.charAt(0).toUpperCase())
+      .join('') || 'FG';
+  }
+
+  function isEditingInside(pageId) {
+    const page = document.getElementById(pageId);
+    const active = document.activeElement;
+
+    return Boolean(page && active && page.contains(active) && ['INPUT', 'SELECT', 'TEXTAREA'].includes(active.tagName));
   }
 
   let cameraStream = null;
@@ -1405,6 +1683,7 @@
     if (response.ok) {
       const result = await response.json();
       setCaptureLog(result.message || 'Capture tersimpan.');
+      await pollDashboardData(true);
       return;
     }
 
@@ -1421,13 +1700,16 @@
       .replace(/'/g, '&#039;');
   }
 
-  if (isAdmin) {
-    window.addEventListener('DOMContentLoaded', () => {
+  window.addEventListener('DOMContentLoaded', () => {
+    pollDashboardData(true);
+    setInterval(pollDashboardData, 3000);
+
+    if (isAdmin) {
       startCamera();
       pollCaptureRequests();
       setInterval(pollCaptureRequests, 2500);
-    });
-  }
+    }
+  });
 </script>
 </body>
 </html>
