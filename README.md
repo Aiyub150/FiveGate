@@ -1,59 +1,356 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FiveGate Project — Sistem Akses Pintu Berbasis RFID dan Face Capture
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel](https://img.shields.io/badge/Laravel-12.0-FF2D20?style=for-the-badge\&logo=laravel\&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge\&logo=mongodb\&logoColor=white)
+![HiveMQ](https://img.shields.io/badge/HiveMQ-000000?style=for-the-badge\&logo=hivemq\&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge\&logo=kubernetes\&logoColor=white)
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📌 Deskripsi Proyek & Antarmuka Sistem
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**FiveGate Project** merupakan platform **sistem akses pintu berbasis RFID dan Face Capture** yang mengintegrasikan teknologi **RFID, pengambilan gambar wajah, kamera, dan sistem manajemen berbasis web**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sistem ini dirancang untuk mengelola proses autentikasi pengguna melalui RFID, pengambilan data wajah untuk verifikasi, mengendalikan akses pintu secara otomatis, memantau aktivitas perangkat secara *real-time*, serta menyimpan riwayat akses untuk kebutuhan monitoring dan audit keamanan.
 
-## Learning Laravel
+Berikut merupakan gambaran antarmuka dan fitur utama yang tersedia pada sistem FiveGate:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. 🏠 Halaman Utama (Landing Page)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Halaman utama merupakan halaman awal yang memperkenalkan platform FiveGate kepada pengguna. Antarmuka menggunakan desain modern dengan konsep keamanan digital yang menggambarkan fungsi sistem sebagai platform kendali akses pintu otomatis.
 
-## Laravel Sponsors
+Pada halaman ini, pengguna dapat melihat informasi singkat mengenai FiveGate serta mengakses navigasi menuju halaman login dan informasi proyek.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+> **Tampilan Landing Page FiveGate**
+>
+> Halaman utama menampilkan informasi singkat tentang FiveGate dengan desain modern yang menekankan keamanan dan otomasi akses pintu.
+>
+> ![Landing Page FiveGate](preview/home.png)
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2. 🔐 Halaman Login Sistem
 
-## Contributing
+Halaman login digunakan sebagai **gerbang autentikasi** sebelum pengguna dapat mengakses sistem.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Pengguna harus memasukkan **username dan password** yang telah terdaftar. Setelah proses autentikasi berhasil, sistem akan memberikan akses sesuai dengan **role** pengguna, seperti Admin atau Karyawan.
 
-## Code of Conduct
+> **Tampilan Halaman Login**
+>
+> Halaman login menyediakan formulir autentikasi dengan username dan password untuk memberikan akses ke sistem sesuai dengan role pengguna.
+>
+> ![Login Page](preview/login.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+### 3. 📊 Dashboard Utama & Live Camera Monitoring
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Dashboard merupakan **pusat kendali dan monitoring** sistem FiveGate. Halaman ini menampilkan informasi mengenai kondisi sistem serta aktivitas akses pintu secara *real-time*.
 
-## License
+Salah satu fitur utama pada halaman ini adalah **Live Camera Monitoring**, yang digunakan untuk menampilkan *preview* kamera dan membantu proses identifikasi pengguna.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Dashboard juga digunakan untuk memantau antrean atau proses *capture* gambar yang berkaitan dengan aktivitas akses.
+
+> **Tampilan Dashboard & Live Camera Monitoring**
+>
+> Dashboard menampilkan status sistem secara real-time dengan preview live dari kamera untuk proses identifikasi dan pengambilan data wajah pengguna.
+>
+> ![Dashboard Monitoring](preview/dashboard.png)
+
+---
+
+### 4. 👥 Manajemen Pengguna (User Management)
+
+Fitur **User Management** digunakan oleh administrator untuk mengelola data pengguna yang memiliki hak akses terhadap sistem.
+
+Administrator dapat melakukan beberapa operasi, seperti:
+
+* Menambahkan pengguna baru.
+* Mengubah data pengguna.
+* Menghapus pengguna.
+* Mendaftarkan UID kartu RFID.
+* Mengatur password pengguna.
+* Menentukan role atau hak akses pengguna.
+
+Data pengguna yang dikelola meliputi **UID RFID, nama, password, dan role**.
+
+> **Tampilan Manajemen Pengguna**
+>
+> Interface untuk mengelola data pengguna termasuk pendaftaran UID RFID, pengaturan password, role akses, dan data identitas pengguna.
+>
+> ![Manage Users](preview/user.png)
+
+---
+
+### 5. ⚠️ Pengguna Tidak Dikenal (Unrecognized Access)
+
+Fitur **Unrecognized Access** digunakan untuk mencatat dan memantau percobaan akses yang dilakukan oleh pengguna yang belum teridentifikasi atau belum terdaftar dalam sistem.
+
+Percobaan akses dapat berasal dari:
+
+* UID kartu RFID yang belum terdaftar.
+* Wajah yang belum terdaftar dalam sistem.
+* Pengguna yang belum memiliki hak akses.
+
+Data percobaan akses tersebut disimpan sebagai informasi yang dapat ditinjau oleh administrator. Data ini juga dapat digunakan sebagai referensi apabila administrator ingin mendaftarkan pengguna tersebut ke dalam sistem.
+
+> **Tampilan Unrecognized Access**
+>
+> Halaman yang mencatat dan memantau semua percobaan akses dari pengguna yang belum teridentifikasi atau belum terdaftar dalam sistem.
+>
+> ![Unknown Users](preview/unknown%20user.png)
+
+---
+
+### 6. 📜 Riwayat Akses (Access History)
+
+Fitur **Access History** digunakan untuk mencatat seluruh aktivitas akses pintu secara kronologis.
+
+Riwayat ini dapat digunakan administrator untuk memantau aktivitas pengguna, mengetahui waktu terjadinya akses, serta melakukan penelusuran apabila terdapat aktivitas yang tidak diinginkan.
+
+Data riwayat akses juga dapat diekspor ke dalam format **PDF dan Excel** untuk kebutuhan dokumentasi, pelaporan, maupun audit keamanan.
+
+> **Tampilan Riwayat Akses**
+>
+> Sistem pencatatan kronologis seluruh aktivitas akses pintu dengan fitur ekspor ke PDF dan Excel untuk dokumentasi dan audit keamanan.
+>
+> ![Access History](preview/history.png)
+
+---
+
+## ⚙️ Detail Arsitektur & Teknologi yang Digunakan
+
+FiveGate dirancang menggunakan pendekatan **arsitektur sistem terdistribusi** yang mengintegrasikan tiga komponen utama, yaitu **IoT, jaringan & komunikasi, serta aplikasi web dan infrastruktur cloud**.
+
+### 1. 🔌 Perangkat IoT (Hardware & Sensor)
+
+Perangkat IoT bertanggung jawab dalam proses identifikasi pengguna, pengambilan data, komunikasi dengan server, serta pengendalian mekanisme penguncian pintu.
+
+* **ESP32-S3 / ESP32-CAM**
+  Mikrokontroler yang menangani konektivitas Wi-Fi, pembacaan sensor, komunikasi dengan server, serta pengiriman data gambar dari kamera.
+
+* **RFID RC522**
+  Modul RFID yang digunakan untuk membaca UID kartu sebagai metode utama identifikasi pengguna.
+
+* **Solenoid Door Lock XG-01 & Relay**
+  Aktuator dan sakelar elektronik yang digunakan untuk mengendalikan mekanisme buka dan kunci pintu secara otomatis.
+
+* **LCD I2C 16x2 & Buzzer**
+  Digunakan sebagai indikator visual dan suara untuk memberikan informasi mengenai status proses autentikasi, seperti akses diterima atau ditolak.
+
+### 2. 🌐 Jaringan & Protokol Komunikasi
+
+FiveGate menggunakan protokol **MQTT (Message Queuing Telemetry Transport)** sebagai mekanisme komunikasi utama antara perangkat IoT dan layanan backend.
+
+#### HiveMQ
+
+**HiveMQ** berfungsi sebagai **MQTT Message Broker** yang menjadi pusat pertukaran pesan antara perangkat IoT, layanan pemrosesan seperti Node-RED, dan aplikasi backend.
+
+Penggunaan MQTT memungkinkan komunikasi berlangsung secara **ringan, asinkron, dan real-time**, sehingga perangkat IoT tidak perlu berkomunikasi secara langsung dengan setiap komponen sistem.
+
+#### Struktur Topik MQTT
+
+FiveGate menggunakan struktur topik MQTT yang terorganisasi, antara lain:
+
+```text
+fivegate/uid/identified
+fivegate/command
+```
+
+Topik tersebut digunakan untuk kebutuhan komunikasi seperti:
+
+* `fivegate/uid/identified` — mengirimkan informasi UID atau hasil identifikasi pengguna.
+* `fivegate/command` — mengirimkan perintah kepada perangkat IoT, seperti `open` untuk membuka pintu.
+
+### 3. ☁️ Web & Cloud Infrastructure
+
+* **Laravel 12**
+  Digunakan sebagai framework utama untuk membangun REST API, backend aplikasi, autentikasi, manajemen pengguna, pengolahan data akses, serta antarmuka web administrator.
+
+* **MongoDB**
+  Digunakan sebagai database NoSQL untuk menyimpan data pengguna, UID RFID, riwayat akses, data pengguna tidak dikenal, serta log aktivitas sistem.
+
+* **Docker**
+  Digunakan untuk melakukan *containerization* terhadap layanan aplikasi sehingga setiap komponen dapat dijalankan dalam lingkungan yang terisolasi dan konsisten.
+
+* **Minikube & Kubernetes**
+  Digunakan untuk menjalankan dan mengelola aplikasi berbasis container dalam lingkungan Kubernetes, termasuk deployment, pengelolaan service, serta kebutuhan *scaling* dan orkestrasi.
+
+---
+
+## 🔄 Alur Kerja Sistem (System Workflow)
+
+Secara umum, proses kerja FiveGate terdiri dari beberapa tahapan berikut:
+
+### 1. Identifikasi Pengguna
+
+Pengguna melakukan **tap kartu RFID** pada sensor **RFID RC522**. Sensor kemudian membaca UID kartu dan mengirimkan informasi tersebut ke mikrokontroler ESP32.
+
+```text
+User
+  ↓
+RFID RC522
+  ↓
+ESP32
+```
+
+### 2. Pengiriman Data melalui MQTT
+
+ESP32 mengirimkan UID yang telah diperoleh melalui jaringan Wi-Fi menuju **MQTT Broker HiveMQ**.
+
+```text
+ESP32
+  ↓
+Wi-Fi
+  ↓
+HiveMQ
+  ↓
+MQTT Topic
+```
+
+### 3. Validasi pada Backend
+
+Data UID yang diterima kemudian diproses oleh backend dan divalidasi terhadap data pengguna yang tersimpan di MongoDB.
+
+```text
+HiveMQ
+  ↓
+Backend / Laravel
+  ↓
+MongoDB
+  ↓
+Validasi Pengguna
+```
+
+### 4. Akses Berhasil
+
+Apabila pengguna terdaftar dan memiliki hak akses:
+
+1. Sistem memvalidasi identitas pengguna.
+2. Aktivitas akses dicatat ke database.
+3. Backend mengirimkan perintah `open` melalui MQTT.
+4. ESP32 menerima perintah tersebut.
+5. Relay diaktifkan.
+6. Solenoid door lock membuka pintu.
+7. LCD dan buzzer memberikan indikator bahwa akses berhasil.
+
+```text
+UID Valid
+   ↓
+Validasi Berhasil
+   ↓
+Catat Access History
+   ↓
+MQTT → Command: open
+   ↓
+ESP32
+   ↓
+Relay
+   ↓
+Solenoid Door Lock
+   ↓
+Pintu Terbuka
+```
+
+### 5. Akses Ditolak
+
+Apabila UID atau identitas pengguna tidak ditemukan dalam database, sistem akan menolak akses dan mencatat percobaan tersebut sebagai **Unrecognized Access**.
+
+```text
+UID Tidak Dikenal
+        ↓
+   Akses Ditolak
+        ↓
+Catat Unrecognized Access
+        ↓
+      MongoDB
+        ↓
+   Dashboard Admin
+```
+
+Dengan alur tersebut, FiveGate tidak hanya berfungsi sebagai sistem untuk membuka dan mengunci pintu secara otomatis, tetapi juga menyediakan **autentikasi pengguna, monitoring real-time, pencatatan aktivitas, serta pengelolaan akses secara terpusat**.
+
+---
+
+## 🚀 Panduan Instalasi & Menjalankan Proyek
+
+### 1. Kloning Repositori
+
+Clone repository FiveGate dari GitHub menggunakan perintah berikut:
+
+```bash
+git clone https://github.com/Aiyub150/FiveGate.git
+cd FiveGate
+```
+
+### 2. Persiapan Environment
+
+Pastikan beberapa komponen berikut telah tersedia sebelum menjalankan aplikasi:
+
+* PHP & Composer
+* Node.js & NPM
+* MongoDB
+* Docker
+* Kubernetes / Minikube
+* MQTT Broker
+* Perangkat IoT FiveGate
+
+### 3. Konfigurasi Environment
+
+Salin file konfigurasi environment:
+
+```bash
+cp .env.example .env
+```
+
+Kemudian sesuaikan konfigurasi yang diperlukan, seperti koneksi MongoDB, MQTT Broker, dan konfigurasi layanan lainnya.
+
+### 4. Instalasi Dependency
+
+Instal dependency Laravel menggunakan Composer:
+
+```bash
+composer install
+```
+
+Kemudian instal dependency frontend:
+
+```bash
+npm install
+```
+
+### 5. Menjalankan Aplikasi
+
+Untuk menjalankan aplikasi Laravel pada lingkungan development:
+
+```bash
+php artisan serve
+```
+
+Kemudian jalankan frontend menggunakan:
+
+```bash
+npm run dev
+```
+
+> **Catatan:** Langkah instalasi dan konfigurasi dapat berbeda tergantung metode deployment yang digunakan. Jika aplikasi dijalankan menggunakan Docker atau Kubernetes, ikuti konfigurasi deployment yang telah disediakan pada proyek.
+
+---
+
+## 🎯 Tujuan Pengembangan
+
+FiveGate dikembangkan sebagai solusi **kendali akses pintu berbasis IoT** yang menggabungkan teknologi identifikasi, komunikasi real-time, otomasi perangkat, dan pengelolaan sistem melalui aplikasi web.
+
+Tujuan utama pengembangan sistem ini meliputi:
+
+* 🔐 **Secure Access** — memberikan akses pintu berdasarkan identitas pengguna yang telah terdaftar melalui RFID.
+* ⚡ **Real-Time Communication** — menggunakan MQTT untuk komunikasi cepat antara perangkat dan server.
+* 📹 **Face Capture** — mendukung pengambilan data wajah pengguna melalui kamera untuk verifikasi dan monitoring.
+* 📡 **IoT Integration** — menghubungkan sensor, mikrokontroler, dan aktuator dalam satu sistem terintegrasi.
+* 📊 **Centralized Monitoring** — menyediakan dashboard untuk memantau kondisi perangkat dan aktivitas akses secara real-time.
+* 📜 **Access Logging** — menyimpan riwayat aktivitas keluar-masuk untuk kebutuhan monitoring dan audit keamanan.
+* ⚠️ **Unrecognized Access Detection** — mencatat percobaan akses dari pengguna yang belum teridentifikasi.
+* ☁️ **Cloud-Native Infrastructure** — menggunakan Docker dan Kubernetes sebagai fondasi deployment aplikasi berbasis container.
+
+Dengan mengintegrasikan **RFID, Face Capture, ESP32, MQTT, Laravel, MongoDB, Docker, dan Kubernetes**, FiveGate dirancang sebagai platform kendali akses yang tidak hanya berfokus pada otomatisasi pintu, tetapi juga menyediakan **autentikasi, monitoring, pencatatan aktivitas, dan manajemen akses secara terpusat**.
