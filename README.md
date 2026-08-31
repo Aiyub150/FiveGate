@@ -179,7 +179,39 @@ Topik tersebut digunakan untuk kebutuhan komunikasi seperti:
 
 ---
 
-## 🔄 Alur Kerja Sistem (System Workflow)
+## � Diagram Desain Sistem
+
+Diagram desain sistem FiveGate menunjukkan hubungan dan integrasi antar komponen utama dalam ekosistem sistem kendali akses.
+
+Diagram ini mengilustrasikan bagaimana perangkat IoT (ESP32, RFID RC522, Solenoid Lock) terhubung dengan MQTT Broker (HiveMQ), yang kemudian berkomunikasi dengan backend application (Laravel) dan database (MongoDB).
+
+Infrastruktur cloud menggunakan Docker untuk containerization dan Kubernetes untuk orchestration, memastikan sistem dapat di-scale dan di-maintain dengan efisien.
+
+> **Diagram Desain Sistem FiveGate**
+>
+> Visualisasi komponen-komponen sistem dan alur komunikasi antara IoT devices, message broker, backend, dan infrastruktur cloud.
+>
+> ![System Design](preview/desain%20sistem.png)
+
+---
+
+## 🔀 Flowchart Sistem
+
+Flowchart FiveGate menggambarkan alur logika dan pengambilan keputusan dalam proses autentikasi dan kendali akses pintu.
+
+Flowchart mencakup tahapan-tahapan penting seperti pembacaan UID RFID, validasi pengguna di database, pengambilan data wajah melalui kamera, pengambilan keputusan akses (terima atau tolak), pencatatan aktivitas, serta pengiriman perintah kepada perangkat IoT untuk membuka atau mengunci pintu.
+
+Dengan flowchart ini, developer dan stakeholder dapat memahami logika bisnis sistem secara visual dan komprehensif.
+
+> **Flowchart Proses Autentikasi & Kendali Akses**
+>
+> Diagram alur yang menunjukkan setiap langkah dalam proses identifikasi pengguna, validasi, dan kontrol akses pintu.
+>
+> ![System Flowchart](preview/flowchart.png)
+
+---
+
+## �🔄 Alur Kerja Sistem (System Workflow)
 
 Secara umum, proses kerja FiveGate terdiri dari beberapa tahapan berikut:
 
